@@ -1,24 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import DieuHuong from "./Components/DieuHuong";
+import Bai1 from "./Components/Bai1";
+import Bai2 from "./Components/Bai2";
+import Bai3 from "./Components/Bai3";
+import CountryDetail from "./Components/CountryDetail";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <DieuHuong />
+      <Routes>
+        <Route
+          path="/"
+          element={<h1 style={{ padding: "20px" }}>Home page</h1>}
+        />
+
+        <Route path="/bai1" element={<Bai1 />} />
+        <Route path="/bai1/:name" element={<CountryDetail />} />
+        <Route path="/bai2" element={<Bai2 />} />
+        <Route path="/bai3" element={<Bai3 />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
